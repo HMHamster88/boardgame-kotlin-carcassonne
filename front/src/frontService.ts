@@ -2,6 +2,7 @@ import type { GameFrontService, PlayerGameInstanceSettings, PlayerGameSettings }
 import type { Component } from "vue";
 
 import GameView from "./components/GameView.vue";
+import GameIcon from "./components/GameIcon.vue";
 import Settings from "./components/Settings.vue";
 import StatisticsComponent from "./components/StatisticsComponent.vue";
 import { createOrMigrateObject, type ObjectMigration } from "boardgame-web-common";
@@ -15,6 +16,7 @@ const playerGameInstanceSettingsMigrations: ObjectMigration<CarcassonnePlayerGam
 
 export class CarcassonneFrontService implements GameFrontService {
 
+    gameIconComponent: Component = GameIcon
     playerSettingsComponent: Component | undefined = PlayerGameSettingsComponent
     createOrMigratePlayerGameSettings: ((settings: PlayerGameSettings | undefined) => PlayerGameSettings) | undefined =
         (settings: PlayerGameSettings | undefined) => {

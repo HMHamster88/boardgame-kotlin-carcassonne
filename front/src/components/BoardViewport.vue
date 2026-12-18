@@ -5,7 +5,7 @@
             @click.capture="handleBoardClickCapture">
             <slot :box="zoomedViewBox" />
         </div>
-        <o-button size="small" class="board-reset-button" :disabled="isBoardViewReset"
+        <button type="button" class="board-reset-button" :disabled="isBoardViewReset"
             :title="resetLabel" :aria-label="resetLabel" @click="resetView">
             <svg class="reset-view-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 4H4v5" />
@@ -13,12 +13,11 @@
                 <path d="M9 20H4v-5" />
                 <path d="M15 20h5v-5" />
             </svg>
-        </o-button>
+        </button>
     </div>
 </template>
 
 <script setup lang="ts">
-import { OButton } from '@oruga-ui/oruga-next';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type PropType } from 'vue';
 
 interface BoardViewBox {
@@ -352,11 +351,13 @@ onBeforeUnmount(() => {
 .board-stage {
     position: relative;
     width: 100%;
+    height: 100%;
 }
 
 .board-viewport {
     position: relative;
     width: 100%;
+    height: 100%;
     overflow: hidden;
     cursor: grab;
     touch-action: none;
@@ -369,16 +370,35 @@ onBeforeUnmount(() => {
 
 .board-reset-button {
     position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    z-index: 2;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    right: 12px;
+    bottom: 12px;
+    z-index: 4;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid #ddd5c1;
+    background: #fffdf8;
+    color: #30463d;
+    box-shadow: 0 8px 18px rgba(46, 60, 48, .14);
+    transition: background .15s, opacity .15s;
+}
+
+.board-reset-button:hover:not(:disabled) {
+    background: #f4efe3;
+}
+
+.board-reset-button:disabled {
+    opacity: .45;
+    cursor: default;
 }
 
 .reset-view-icon {
     display: block;
-    width: 1rem;
-    height: 1rem;
+    width: 16px;
+    height: 16px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
