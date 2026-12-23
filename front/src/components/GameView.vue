@@ -1243,12 +1243,15 @@ const emit = defineEmits<{
 @media (max-width: 800px) {
     .carcassonne-game {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
         gap: 7px;
+        height: auto;
         padding: 7px;
+        overflow: visible;
     }
 
     .board-frame {
+        height: clamp(280px, 46dvh, 420px);
         border-radius: 16px;
         padding: 7px;
         box-shadow: 0 10px 20px rgba(45, 62, 48, .12);
@@ -1278,6 +1281,7 @@ const emit = defineEmits<{
     }
 
     .turn-panel {
+        order: -1;
         gap: 0;
         overflow: visible;
     }
